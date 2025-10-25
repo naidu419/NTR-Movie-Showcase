@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jr. NTR - Complete Filmography</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(rgb(12, 124, 180), rgb(158, 2, 160));
+            min-height: 100vh;
+            color: rgb(169, 73, 73);
+        }
+        .container { max-width:1200px; margin:0 auto; padding:20px; }
+        .header {
+            text-align:center; background: rgb(35, 152, 152); color:rgb(252, 234, 234);
+            padding:40px 20px; border-radius:20px; margin-bottom:30px;
+            box-shadow:0 15px 35px rgba(0,0,0,0.1); position:relative; overflow:hidden;
+        }
+        .header::before {
+            content: ''; position:absolute; top:0; left:-100%; width:100%; height:100%;
+            background:linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shine 3s infinite;
+        }
+        @keyframes shine { 0%{left:-100%} 100%{left:100%} }
+        .header h1 { font-size:3.5em; margin-bottom:10px; text-shadow:2px 2px 4px rgba(0,0,0,0.3); z-index:1; position:relative; }
+        .header p { font-size:1.2em; opacity:0.9; z-index:1; position:relative; }
+        .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px; margin-bottom:30px; }
+        .stat-card {
+            background: rgba(255,255,255,0.95); padding:25px; border-radius:15px; text-align:center;
+            box-shadow:0 10px 25px rgba(0,0,0,0.1); transition:all .3s;
+        }
+        .stat-card:hover { transform:translateY(-10px); box-shadow:0 20px 40px rgba(0,0,0,0.2); }
+        .stat-number { font-size:2.5em; font-weight:bold; color:rgb(209,142,142); margin-bottom:5px; }
+        .stat-label { color:#666; font-weight:600; }
+        .filter-section {
+            background: rgba(255,255,255,0.95); padding:20px; border-radius:15px; margin-bottom:30px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.1);
+        }
+        .filter-buttons { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:12px; }
+        .filter-btn {
+            padding:10px 20px; border:none; border-radius:25px; background: rgb(82,193,221); color:white;
+            cursor:pointer; transition:all .2s; font-weight:600;
+        }
+        .filter-btn:hover, .filter-btn.active { background: rgb(236,132,132); transform:scale(1.05); }
+        .movies-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(350px,1fr)); gap:25px; }
+        .movie-card {
+            background: rgba(255,255,255,0.95); border-radius:20px; padding:25px; box-shadow:0 15px 35px rgba(0,0,0,0.1);
+            transition:all .3s; position:relative; overflow:hidden;
+        }
+        .movie-card::before { content:''; position:absolute; top:0; left:0; right:0; height:5px; background:rgb(237,130,130); }
+        .movie-card:hover { transform:translateY(-10px); box-shadow:0 25px 50px rgba(0,0,0,0.2); }
+        .movie-year { display:inline-block; background:rgb(111,111,205); color:white; padding:5px 15px; border-radius:20px; font-size:.9em; font-weight:bold; margin-bottom:15px; }
+        .movie-title { font-size:1.5em; font-weight:bold; color:rgb(89,88,88); margin-bottom:10px; line-height:1.3; }
+        .movie-details { color: rgb(70,66,66); line-height:1.6; }
+        .movie-details strong { color:rgb(70,66,66); }
+        .box-office { display:inline-block; background:rgb(3,199,29); color:whitesmoke; padding:5px 12px; border-radius:15px; font-size:.8em; font-weight:bold; margin-top:10px; }
+        .box-office.average { background:rgb(228,160,35); }
+        .box-office.flop { background: rgb(157,56,56); }
+        .decade-section { margin-bottom:40px; }
+        .decade-header { background: linear-gradient(45deg,rgb(73,73,142),rgb(173,61,154)); color:whitesmoke; padding:20px; border-radius:15px; margin-bottom:20px; text-align:center; }
+        .decade-header h2 { font-size:2em; margin-bottom:5px; }
+        .search-box {
+            width:100%; max-width:400px; padding:15px; border:none; border-radius:25px; font-size:1em; margin:0 auto 20px; display:block;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+        }
+        .search-box:focus { outline:none; box-shadow:0 5px 20px rgba(102,126,234,0.3); }
+        @media (max-width:768px) {
+            .header h1 { font-size:2.5em; }
+            .movies-grid { grid-template-columns:1fr; }
+            .filter-buttons { justify-content:flex-start; }
+        }
+        .hidden { display:none; }
+        .count { text-align:center; margin-top:12px; color:whitesmoke; font-weight:600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Jr. NTR</h1>
+            <p>Nandamuri Taraka Rama Rao Jr. - Complete Filmography</p>
+        </div>
+
+        <div class="stats" aria-hidden="true">
+            <div class="stat-card"><div class="stat-number">30</div><div class="stat-label">Total Films</div></div>
+            <div class="stat-card"><div class="stat-number">24</div><div class="stat-label">Years in Cinema</div></div>
+            <div class="stat-card"><div class="stat-number">3</div><div class="stat-label">Filmfare Awards</div></div>
+            <div class="stat-card"><div class="stat-number">2</div><div class="stat-label">Nandi Awards</div></div>
+        </div>
+
+        <div class="filter-section">
+            <input type="text" class="search-box" placeholder="Search movies, director or role..." id="searchBox" aria-label="Search movies">
+            <div class="filter-buttons" role="toolbar" aria-label="Filters">
+                <button class="filter-btn active" data-filter="all">All Movies</button>
+                <button class="filter-btn" data-filter="2000s">2000s</button>
+                <button class="filter-btn" data-filter="2010s">2010s</button>
+                <button class="filter-btn" data-filter="2020s">2020s</button>
+                <button class="filter-btn" data-filter="blockbuster">Blockbusters</button>
+                <button class="filter-btn" data-filter="rajamouli">Rajamouli Films</button>
+            </div>
+            <div class="count" id="visibleCount"></div>
+        </div>
+
+        <div class="decade-section" id="all-movies">
+            <div class="movies-grid" id="moviesGrid">
+                <div class="movie-card" data-year="1991" data-decade="1990s" data-category="child">
+                    <div class="movie-year">1991</div>
+                    <div class="movie-title">Brahmarshi Viswamitra</div>
+                    <div class="movie-details">
+                        <strong>Role:</strong> Child Markandeya<br>
+                        <strong>Director:</strong> N. T. Rama Rao<br>
+                        <strong>Note:</strong> Child artist debut
+                    </div>
+                </div>
+
+                <div class="movie-card" data-year="1997" data-decade="1990s" data-category="child">
+                    <div class="movie-year">1997</div>
+                    <div class="movie-title">Ramayanam</div>
+                    <div class="movie-details">
+                        <strong>Role:</strong> Lord Rama<br>
+                        <strong>Director:</strong> Gunasekhar<br>
+                        <strong>Note:</strong> Played titular role as child
+                    </div>
+                    <div class="box-office">Mythological</div>
+                </div>
+
+                <div class="movie-card" data-year="2001" data-decade="2000s" data-category="debut">
+                    <div class="movie-year">2001</div>
+                    <div class="movie-title">Ninnu Choodalani</div>
+                    <div class="movie-details">
+                        <strong>Director:</strong> V. R. Prathap<br>
+                        <strong>Co-stars:</strong> Raveena Rajput<br>
+                        <strong>Note:</strong> Lead actor debut
+                    </div>
+                    <div class="box-office flop">Debut Film</div>
+                </div>
+
+                <div class="movie-card" data-year="2001" data-decade="2000s" data-category="rajamouli blockbuster">
+                    <div class="movie-year">2001</div>
+                    <div class="movie-title">Student No: 1</div>
+                    <div class="movie-details">
+                        <strong>Director:</strong> S. S. Rajamouli<br>
+                        <strong>Co-stars:</strong> Gajala, Rajiv Kanakala<br>
+                        <strong>Note:</strong> Breakthrough film, Rajamouli's directorial debut
+                    </div>
+                    <div class="box-office">Hit</div>
+                </div>
+
+                <div class="movie-card" data-year="2001" data-decade="2000s" data-category="regular">
+                    <div class="movie-year">2001</div>
+                    <div class="movie-title">Subbu</div>
+                    <div class="movie-details">
+                        <strong>Director:</strong> Sobhan<br>
+                        <strong>Co-stars:</strong> Sonali Joshi<br>
+                        <strong>Note:</strong> Comedy drama
+                    </div>
+                    <div class="box-office flop">Flop</div>
+                </div>
+
+                <div class="movie-card" data-year="2002" data-decade="2000s" data-category="blockbuster">
+                    <div class="movie-year">2002</div>
+                    <div class="movie-title">Aadi</div>
+                    <div class="movie-details">
+                        <strong>Director:</strong> V. V. Vinayak<br>
+                        <strong>Co-stars:</strong> Keerthi Chawla<br>
+                        <strong>Awards:</strong> Nandi Special Jury Award<br>
+                        <strong>Note:</strong> Massive box office success
+                    </div>
+                    <div class="box-office">Blockbuster</div>
+                </div>
+
+                <div class="movie-card" data-year="2002" data-decade="2000s" data-category="regular">
+                    <div class="movie-year">2002</div>
+                    <div class="movie-title">Allari Ramudu</div>
+                    <div class="movie-details">
+                        <strong>Director:</strong> B. Gopal<br>
+                        <strong>Co-stars:</strong> Aarti Agarwal, Gajala<br>
+                        <strong>Note:</strong> Action comedy
+                    </div>
+                    <div class="box-office flop">Flop</div>
+                </div>
+
+                <div class="movie-card" data-year="2003" data-decade="2000s" data-category="regular">
+                    <div class="movie-year">2003</div>
+                    <div class="movie-title">Naaga</div>
+                    <div class="movie-details">
+                        <strong>Director:</strong> D. K. Suresh<br>
+                        <strong>Co-stars:</strong> Sadha<br>
+                        <strong>Note:</strong> Fantasy action film
+                    </div>
+                    <div class="box-office flop">Flop</div>
+                </div>
+
+                <div class="movie-card" data-year="2003" data-decade="2000s" data-category="rajamouli blockbuster">
+                    <div class="movie-year">2003</div>
+                    <div class="movie-title">Simhadri</div>
+                    <div class="movie-details">
+                        <strong>Director:</strong> S. S. Rajamouli<br>
+                        <strong>Co-stars:</strong> Bhumika Chawla, Ankitha<br>
+                        <strong>Note:</strong> One of the biggest blockbusters, second Rajamouli film
+                    </div>
+                    <div class="box-office">Blockbuster</div>
+                </div>
+
+                <div class="movie-card" data-year="2004" data-decade="2000s" data-category="regular">
+                    <div class="movie-year">2004</div>
+                    <div class="movie-title">Andhrawala</div>
+                    <div class="movie-details">
+                        <strong>Director:</strong> Puri Jagannadh<br>
+                        <strong>Co-stars:</strong> Rakshita, Sayaji Shinde<br>
+                        <strong>Note:</strong> First dual role film
+                    </div>
+                    <div class="box-office flop">Flop</div>
+                </div>
+
+                <div class="movie-card" data-year="2004" data-decade="2000s" data-category="regular">
+                    <div class="movie-year">2004</div>
+                    <div class="movie-title">Samba</div>
+                    <div class="movie-details">
+                        <strong>Director:</strong> V. V. Vinayak<br>
+                        <strong>Co-stars:</strong> Bhumika Chawla, Genelia<br>
+                        <strong>Note:</strong> Action drama
+                    </div>
+                    <div class="box-office average">Average</div>
+                </div>
+
+                <div class="movie-card" data-year="2005" data-decade="2000s" data-category="regular">
+                    <div class="movie-year">2005</div>
+                    <div class="movie-title">Naa Alludu</div>
+                    <div class="movie-details">
+                        <strong>Director:</strong> A. Sreekar Prasad<br>
+                        <strong>Co-stars:</strong> Shriya Saran, Genelia<br>
+                        <strong>Note:</strong> Family drama
+                    </div>
+                    <div class="box-office flop">Flop</div>
+                </div>
+
+                <div class="movie-card" data-year="2005" data-decade="2000s" data-category="regular">
+                    <div class="movie-year">2005</div>
+                    <div class="movie-title">Narasimhudu</div>
+                    <div class="movie-details">
+                        <strong>Director:</strong> B. Gopal<br>
+                        <strong>Co-stars:</strong> Sameera Reddy, Ameesha Patel<br>
+                        <strong>Note:</strong> Action drama
+                    </div>
+                    <div class="box-office flop">Flop</div>
+                </div>
+
+                <div class="movie-card" data-year="2006" data-decade="2000s" data-category="regular">
+                    <div class="movie-year">2006</div>
+                    <div class="movie-title">Ashok</div>
+                    <div class="movie-details">
+                        <strong>Director:</strong> Surender Reddy<br>
+                        <strong>Co-stars:</strong> Sameera Reddy<br>
+                        <strong>Note:</strong> Action thriller
+                    </div>
+                    <div class="box-office flop">Flop</div>
+                </div>
+
+                <div class="movie-card" data-year="2006" data-decade="2000s" data-category="regular">
+                    <div class="movie-year">2006</div>
+                    <div class="movie-title">Rakhi</div>
+                    <div class="movie-details">
+                        <strong>Director:</strong> Krishna Vamsi<br>
+                        <strong>Co-stars:</strong> Ileana D'Cruz, Charmy Kaur<br>
+                        <strong>Note:</strong> Vigilante drama, praised performance
+                    </div>
+                    <div class="box-office average">Average</div>
+                </div>
+
+                <div class="movie-card" data-year="2007" data-decade="2000s" data-category="rajamouli blockbuster">
+                    <div class="movie-year">2007</div>
+                    <div class="movie-title">Yamadonga</div>
+                    <div class="movie-details">
+                        <strong>Director:</strong> S. S. Rajamouli<br>
+                        <strong>Co-stars:</strong> Priyamani, Mamta Mohandas<br>
+                        <strong>Awards:</strong> Filmfare Best Actor - Telugu<br>
+                        <strong>Note:</strong> Fantasy comedy, body transformation role
+                    </div>
+                    <div class="box-office">Blockbuster</div>
+                </div>
+
+                <div class="movie-card" data-year="2008" data-decade="2000s" data-category="regular">
+                    <div class="movie-year">2008</div>
+                    <div class="movie-title">Kantri</div>
+                    <div class="movie-details">
+                        <strong>Director:</strong> Meher Ramesh<br>
+                        <strong>Co-stars:</strong> Hansika Motwani<br>
+                        <strong>Note:</strong> Action comedy
+                    </div>
+                    <div class="box-office">Hit</div>
+                </div>
+
+        
+                <div class="movie-card" data-year="2010" data-decade="2010s" data-category="blockbuster">
+                    <div class="movie-year">2010</div>
+                    <div class="movie-title">Adhurs</div>
+                    <div class="movie-details">
+                        <strong>Director:</strong> V. V. Vinayak<br>
+                        <strong>Co-stars:</strong> Nayantara, Sheela<br>
+                        <strong>Note:</strong> Dual role, comedy action
+                    </div>
+                    <div class="box-office">Hit</div>
+                </div>
+
+                <div class="movie-card" data-year="2010" data-decade="2010s" data-category="blockbuster">
+                    <div class="movie-year">2010</div>
+                    <div class="movie-title">Brindavanam</div>
+                    <div class="movie-details">
+                        <strong>Director:</strong> Vamsi Paidipally<br>
+                        <strong>Co-stars:</strong> Kajal Aggarwal, Samantha<br>
+                        <strong>Note:</strong> Family entertainer, cultural phenomenon
+                    </div>
+                    <div class="box-office">Blockbuster</div>
+                </div>
+
+                <div class="movie-card" data-year="2011" data-decade="2010s" data-category="regular">
+                    <div class="movie-year">2011</div>
+                    <div class="movie-title">Shakti</div>
+                    <div class="movie-details">
+                        <strong>Director:</strong> Meher Ramesh<br>
+                        <strong>Co-stars:</strong> Ileana D'Cruz, Manjari Fadnnis<br>
+                        <strong>Note:</strong> Action drama
+                    </div>
+                    <div class="box-office flop">Flop</div>
+                </div>
+
+                <div class="movie-card" data-year="2011" data-decade="2010s" data-category="regular">
+                    <div class="movie-year">2011</div>
+                    <div class="movie-title">Oosaravelli</div>
+                    <div class="movie-details">
+                        <strong>Director:</strong> Surender Reddy<br>
+                        <strong>Co-stars:</strong> Tamannah Bhatia<br>
+                        <strong>Note:</strong> Action thriller
+                    </div>
+                    <div class="box-office average">Average</div>
+                </div>
+
+                <div class="movie-card" data-year="2013" data-decade="2010s" data-category="regular">
+                    <div class="movie-year">2013</div>
+                    <div class="movie-title">Baadshah</div>
+                    <div class="movie-details">
+                        <strong>Director:</strong> Srinu Vaitla<br>
+                        <strong>Co-stars:</strong> Kajal Aggarwal<br>
+                        <strong>Note:</strong> Action comedy
+                    </div>
+                    <div class="box-office">Hit</div>
+                </div>
+
+                <div class="movie-card" data-year="2013" data-decade="2010s" data-category="regular">
+                    <div class="movie-year">2013</div>
+                    <div class="movie-title">Ramayya Vasthavayya</div>
+                    <div class="movie-details">
+                        <strong>Director:</strong> Harish Shankar<br>
+                        <strong>Co-stars:</strong> Samantha, Shruti Haasan<br>
+                        <strong>Note:</strong> Action drama
+                    </div>
+                    <div class="box-office flop">Flop</div>
+                </div>
+
+                <div class="movie-card" data-year="2014" data-decade="2010s" data-category="regular">
+                    <div class="movie-year">2014</div>
+                    <div class="movie-title">Rabhasa</div>
+                    <div class="movie-details">
+                        <strong>Director:</strong> Santosh Srinivas<br>
+                        <strong>Co-stars:</strong> Samantha, Pranitha<br>
+                        <strong>Note:</strong> Action comedy
+                    </div>
+                    <div class="box-office flop">Flop</div>
+                </div>
+
+                <div class="movie-card" data-year="2015" data-decade="2010s" data-category="blockbuster">
+                    <div class="movie-year">2015</div>
+                    <div class="movie-title">Temper</div>
+                    <div class="movie-details">
+                        <strong>Director:</strong> Puri Jagannadh<br>
+                        <strong>Co-stars:</strong> Kajal Aggarwal<br>
+                        <strong>Note:</strong> Comeback film, corrupt cop role
+                    </div>
+                    <div class="box-office">Hit</div>
+                </div>
+
+                <div class="movie-card" data-year="2016" data-decade="2010s" data-category="regular">
+                    <div class="movie-year">2016</div>
+                    <div class="movie-title">Nannaku Prematho</div>
+                    <div class="movie-details">
+                        <strong>Director:</strong> Sukumar<br>
+                        <strong>Co-stars:</strong> Rakul Preet Singh<br>
+                        <strong>Note:</strong> 25th film, father-son emotional drama
+                    </div>
+                    <div class="box-office average">Average</div>
+                </div>
+
+                <div class="movie-card" data-year="2016" data-decade="2010s" data-category="blockbuster">
+                    <div class="movie-year">2016</div>
+                    <div class="movie-title">Janatha Garage</div>
+                    <div class="movie-details">
+                        <strong>Director:</strong> Koratala Siva<br>
+                        <strong>Co-stars:</strong> Mohanlal, Samantha, Nithya Menen<br>
+                        <strong>Note:</strong> Highest-grossing Telugu film of 2016, ₹140 crores
+                    </div>
+                    <div class="box-office">Blockbuster</div>
+                </div>
+
+                <div class="movie-card" data-year="2017" data-decade="2010s" data-category="blockbuster">
+                    <div class="movie-year">2017</div>
+                    <div class="movie-title">Jai Lava Kusa</div>
+                    <div class="movie-details">
+                        <strong>Director:</strong> Bobby Kolli<br>
+                        <strong>Co-stars:</strong> Raashi Khanna, Nivetha Thomas<br>
+                        <strong>Note:</strong> Triple role film, ₹100+ crores
+                    </div>
+                    <div class="box-office">Blockbuster</div>
+                </div>
+
+                <div class="movie-card" data-year="2018" data-decade="2010s" data-category="blockbuster">
+                    <div class="movie-year">2018</div>
+                    <div class="movie-title">Aravinda Sametha Veera Raghava</div>
+                    <div class="movie-details">
+                        <strong>Director:</strong> Trivikram Srinivas<br>
+                        <strong>Co-stars:</strong> Pooja Hegde<br>
+                        <strong>Note:</strong> Action drama about ending village feuds, ₹100+ crores
+                    </div>
+                    <div class="box-office">Blockbuster</div>
+                </div>
+
+                <div class="movie-card" data-year="2022" data-decade="2020s" data-category="rajamouli blockbuster">
+                    <div class="movie-year">2022</div>
+                    <div class="movie-title">RRR</div>
+                    <div class="movie-details">
+                        <strong>Director:</strong> S. S. Rajamouli<br>
+                        <strong>Co-stars:</strong> Ram Charan, Alia Bhatt, Ajay Devgn<br>
+                        <strong>Role:</strong> Komaram Bheem<br>
+                        <strong>Note:</strong> Global phenomenon, Oscar-winning song, fourth Rajamouli collaboration
+                    </div>
+                    <div class="box-office">Blockbuster</div>
+               </div>
+
+                <div class="movie-card" data-year="2024" data-decade="2020s" data-category="blockbuster">
+                    <div class="movie-year">2024</div>
+                    <div class="movie-title">Devara: Part 1</div>
+                    <div class="movie-details">
+                        <strong>Director:</strong> Koratala Siva<br>
+                        <strong>Co-stars:</strong> Janhvi Kapoor, Saif Ali Khan<br>
+                        <strong>Note:</strong> First post-RRR film, coastal action drama
+                    </div>
+                    <div class="box-office">Hit</div>
+                </div>
+            </div> 
+        </div> 
+    </div> 
+
+    <script>
+   
+        (function(){
+            const buttons = Array.from(document.querySelectorAll('.filter-btn'));
+            const searchBox = document.getElementById('searchBox');
+            const cards = Array.from(document.querySelectorAll('.movie-card'));
+            const visibleCount = document.getElementById('visibleCount');
+
+            function updateCount() {
+                const visible = cards.filter(c => !c.classList.contains('hidden')).length;
+                visibleCount.textContent = visible + ' movie(s) shown';
+            }
+
+            function applyFilter(filter) {
+                const q = searchBox.value.trim().toLowerCase();
+                cards.forEach(card => {
+                    const title = card.querySelector('.movie-title')?.textContent.toLowerCase() || '';
+                    const details = card.querySelector('.movie-details')?.textContent.toLowerCase() || '';
+                    const category = (card.dataset.category || '').toLowerCase();
+                    const decade = (card.dataset.decade || '').toLowerCase();
+                    const year = Number(card.dataset.year || 0);
+                    let visible = true;
+
+                    if(filter === '2000s') visible = year >= 2000 && year < 2010;
+                    else if(filter === '2010s') visible = year >= 2010 && year < 2020;
+                    else if(filter === '2020s') visible = year >= 2020 && year < 2030;
+                    else if(filter === 'blockbuster') visible = category.includes('blockbuster') || (card.querySelector('.box-office')?.textContent.toLowerCase().includes('block') || false);
+                    else if(filter === 'rajamouli') visible = category.includes('rajamouli') || details.includes('s. s. raja') || details.includes('rajamouli');
+                    else visible = true;
+
+               
+                    if(visible && q) {
+                        visible = title.includes(q) || details.includes(q);
+                    }
+
+                    card.classList.toggle('hidden', !visible);
+                });
+                updateCount();
+            }
+
+            buttons.forEach(btn => btn.addEventListener('click', () => {
+                buttons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                applyFilter(btn.dataset.filter);
+            }));
+
+            searchBox.addEventListener('input', () => {
+                const active = document.querySelector('.filter-btn.active')?.dataset.filter || 'all';
+                applyFilter(active);
+            });
+
+            updateCount();
+        })();
+    </script>
+</body>
+</html>
